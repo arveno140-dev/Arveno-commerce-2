@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ARVÉNO Connection Test</title>
+</head>
+<body>
+  <h2>ARVÉNO Supabase Test</h2>
+  <p id="status">Checking connection...</p>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase.js"></script>
+
+  <script>
+    window.arvenoDB
+      .from("products")
+      .select("id")
+      .limit(1)
+      .then(({ data, error }) => {
+        document.getElementById("status").textContent =
+          error ? "Connection error: " + error.message
+                : "Connected successfully! 💚";
+      });
+  </script>
+</body>
+</html>
