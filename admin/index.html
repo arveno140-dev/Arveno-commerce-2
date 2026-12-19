@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ARVÉNO | Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f3;color:#183328;font-family:Arial,sans-serif}
+header{background:#123d2b;color:white;padding:22px}
+header h2{margin:0;letter-spacing:3px}
+header p{font-size:12px}
+main{max-width:1000px;margin:auto;padding:20px}
+.notice{background:#fff3cd;color:#664d03;padding:15px;border-radius:8px;line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+.card{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px #0001}
+.card small{color:#777}
+.card h2{margin-bottom:0}
+.panel{background:white;padding:20px;border-radius:10px;margin:20px 0}
+input{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:5px}
+button{background:#123d2b;color:white;border:0;padding:11px 16px;border-radius:5px;margin:5px 3px;cursor:pointer}
+.delete{background:#a52d2d}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:12px 5px;border-bottom:1px solid #eee}
+.table-wrap{overflow-x:auto}
+footer{text-align:center;padding:25px;color:#777}
+@media(max-width:500px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>ARVÉNO</h2>
+<p>ADMINISTRATION DASHBOARD</p>
+</header>
+
+<main>
+
+<div class="notice">
+<strong>Security notice:</strong> This is a demonstration dashboard.
+It has no authentication or server connection.
+Do not enter real customer information or use it to manage live orders.
+A secure backend and administrator login must be implemented before launch.
+</div>
+
+<h2>Dashboard Overview</h2>
+
+<div class="cards">
+<div class="card">
+<small>Products in this demo</small>
+<h2 id="productCount">0</h2>
+</div>
+<div class="card">
+<small>Demo orders</small>
+<h2>0</h2>
+</div>
+<div class="card">
+<small>Demo revenue</small>
+<h2>₹0</h2>
+</div>
+<div class="card">
+<small>Store status</small>
+<h2>Preview</h2>
+</div>
+</div>
+
+<section class="panel">
+<h3>Add a Demo Product</h3>
+<input id="name" placeholder="Product name" maxlength="80">
+<input id="price" type="number" placeholder="Price (₹)" min="1" max="1000000">
+<button id="addButton">Add Product</button>
+<p id="message" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+<h3>Product Management</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="productList"></tbody>
+</table>
+</div>
+</section>
+
+</main>
+
+<footer>
+ARVÉNO · Smart Finds. Better Living.
+<br>Admin Preview v1.0
+</footer>
+
+<script>
+"use strict";
+
+const products = [
+ {id:1,name:"Waterproof Shelf Liner",price:299},
+ {id:2,name:"Storage Organizer",price:399}
+];
+
+const list = document.getElementById("productList");
+const count = document.getElementById("productCount");
+const message = document.getElementById("message");
+
+function render(){
+ list.replaceChildren();
+
+ products.forEach(product=>{
+  const row=document.createElement("tr");
+  const name=document.createElement("td");
+  const price=document.createElement("td");
+  const action=document.createElement("td");
+  const button=document.createElement("button");
+
+  name.textContent=product.name;
+  price.textContent="₹"+product.price;
+  button.textContent="Delete";
+  button.className="delete";
+
+  button.addEventListener("click",()=>{
+   const index=products.findIndex(p=>p.id===product.id);
+   if(index!==-1){
+    products.splice(index,1);
+    render();
+    message.textContent="Demo product deleted.";
+   }
+  });
+
+  action.appendChild(button);
+  row.append(name,price,action);
+  list.appendChild(row);
+ });
+
+ count.textContent=products.length;
+}
+
+document.getElementById("addButton").addEventListener("click",()=>{
+ const name=document.getElementById("name").value.trim();
+ const price=Number(document.getElementById("price").value);
+
+ if(!name || name.length>80 || !Number.isSafeInteger(price) || price<1 || price>1000000){
+  message.textContent="Enter a valid product name and price.";
+  return;
+ }
+
+ products.push({
+  id:Math.max(0,...products.map(p=>p.id))+1,
+  name:name,
+  price:price
+ });
+
+ document.getElementById("name").value="";
+ document.getElementById("price").value="";
+ message.textContent="Demo product added successfully.";
+ render();
+});
+
+render();
+</script>
+</body>
+</html>
