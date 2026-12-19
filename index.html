@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARVÉNO | Smart Finds. Better Living.</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #F8F8F5;
+      color: #17251D;
+    }
+    header {
+      background: #123D2B;
+      color: white;
+      padding: 25px 16px;
+      text-align: center;
+    }
+    header h1 { letter-spacing: 5px; margin: 0; }
+    header p { font-size: 13px; }
+    nav {
+      padding: 15px;
+      text-align: center;
+      background: white;
+    }
+    nav a {
+      margin: 10px;
+      color: #123D2B;
+      text-decoration: none;
+    }
+    .hero {
+      padding: 65px 20px;
+      text-align: center;
+    }
+    .hero h2 { font-size: 36px; }
+    .hero button {
+      background: #123D2B;
+      color: white;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 5px;
+    }
+    footer {
+      background: #123D2B;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ARVÉNO</h1>
+    <p>SMART FINDS. BETTER LIVING.</p>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#products">Shop</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="hero">
+    <h2>Discover Something Better.</h2>
+    <p>Explore smart finds for everyday living.</p>
+    <button onclick="document.getElementById('products').scrollIntoView()">
+      Explore Collection
+    </button>
+  </section>
+
+  <section id="products" style="text-align:center;padding:40px">
+    <h2>Our Collection</h2>
+    <p>Coming Soon — Discover our handpicked products.</p>
+  </section>
+
+  <footer id="contact">
+    <h3>ARVÉNO</h3>
+    <p>Smart Finds. Better Living.</p>
+  </footer>
+</body>
+</html>
